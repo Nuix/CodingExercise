@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: investment-performance
+  datasource:
+    url: jdbc:h2:mem:investments;DB_CLOSE_DELAY=-1
+  jpa:
+    hibernate:
+      ddl-auto: validate        # schema.sql owns the schema; Hibernate only checks the mapping matches
+    open-in-view: false
+  sql:
+    init:
+      mode: always
+  jackson:
+    generator:
+      write-bigdecimal-as-plain: true
+
+server:
+  port: 8080
+  error:
+    include-stacktrace: never
+    include-message: never
+
+logging:
+  level:
+    root: INFO
+    com.nuix.investmentperformance: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%X{requestId:-}] %logger{36} - %msg%n"
