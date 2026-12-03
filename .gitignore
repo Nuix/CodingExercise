@@ -1,0 +1,10 @@
+# Build output
+java-spring/target/
+dotnet/**/bin/
+dotnet/**/obj/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
